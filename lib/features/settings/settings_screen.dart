@@ -45,15 +45,22 @@ class SettingsScreen extends ConsumerWidget {
             child: Text(AppStrings.language),
           ),
           const SizedBox(height: 8),
-          for (final entry in _languages.entries)
-            RadioListTile<String>(
-              title: Text(entry.value),
-              value: entry.key,
-              groupValue: settings.languageCode,
-              onChanged: (value) {
-                if (value != null) controller.setLanguage(value);
-              },
+          RadioGroup<String>(
+            groupValue: settings.languageCode,
+            onChanged: (value) {
+              if (value != null) controller.setLanguage(value);
+            },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final entry in _languages.entries)
+                  RadioListTile<String>(
+                    title: Text(entry.value),
+                    value: entry.key,
+                  ),
+              ],
             ),
+          ),
           const Divider(height: 32),
           ListTile(
             leading: const Icon(Icons.restart_alt),
