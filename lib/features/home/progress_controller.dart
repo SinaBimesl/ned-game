@@ -10,8 +10,10 @@ class Progress {
   final int level;
   final int highScore;
 
-  Progress copyWith({int? level, int? highScore}) =>
-      Progress(level: level ?? this.level, highScore: highScore ?? this.highScore);
+  Progress copyWith({int? level, int? highScore}) => Progress(
+        level: level ?? this.level,
+        highScore: highScore ?? this.highScore,
+      );
 }
 
 class ProgressController extends Notifier<Progress> {
@@ -24,16 +26,17 @@ class ProgressController extends Notifier<Progress> {
     );
   }
 
-  /// Records the result of a finished round. Only advances the level when the
-  /// player actually completed it.
-  Future<void> recordRound({
+  /// Records the result of a finished game, returning whether [score] beat the
+  /// stored best. Only advances the level when the player actually finished it.
+  Future<bool> recordRound({
     required int score,
     required bool levelCompleted,
   }) async {
     final prefs = ref.read(sharedPreferencesProvider);
+    final isNewBest = score > state.highScore;
     var next = state;
 
-    if (score > state.highScore) {
+    if (isNewBest) {
       next = next.copyWith(highScore: score);
       await prefs.setInt(AppConstants.keyHighScore, score);
     }
@@ -43,6 +46,7 @@ class ProgressController extends Notifier<Progress> {
     }
 
     state = next;
+    return isNewBest;
   }
 
   Future<void> reset() async {

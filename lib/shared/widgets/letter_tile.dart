@@ -10,6 +10,7 @@ class LetterTile extends StatelessWidget {
     this.onTap,
     this.used = false,
     this.highlight,
+    this.size = AppConstants.tileSize,
   });
 
   final String letter;
@@ -21,6 +22,8 @@ class LetterTile extends StatelessWidget {
   /// Overrides the background, e.g. green for a correct answer.
   final Color? highlight;
 
+  final double size;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -28,27 +31,41 @@ class LetterTile extends StatelessWidget {
         (used ? scheme.surfaceContainerHighest : scheme.primaryContainer);
     final foreground =
         highlight != null ? Colors.white : scheme.onPrimaryContainer;
+    final enabled = onTap != null && !used;
 
     return Semantics(
-      button: onTap != null,
+      button: enabled,
       label: letter.isEmpty ? 'empty slot' : letter,
       child: GestureDetector(
-        onTap: used ? null : onTap,
+        onTap: enabled ? onTap : null,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),
-          width: AppConstants.tileSize,
-          height: AppConstants.tileSize,
+          curve: Curves.easeOut,
+          width: size,
+          height: size,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: used ? background.withValues(alpha: 0.4) : background,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: scheme.outlineVariant),
+            color: used ? background.withValues(alpha: 0.35) : background,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: highlight ?? scheme.outlineVariant,
+              width: highlight != null ? 2.5 : 1.5,
+            ),
+            boxShadow: used || highlight != null
+                ? null
+                : <BoxShadow>[
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.08),
+                      blurRadius: 6,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
           ),
           child: Text(
             letter,
             style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w700,
+              fontSize: size * 0.44,
+              fontWeight: FontWeight.w900,
               color: used ? foreground.withValues(alpha: 0.35) : foreground,
             ),
           ),

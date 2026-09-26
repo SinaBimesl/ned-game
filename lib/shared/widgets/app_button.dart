@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
-/// Primary call-to-action used across screens.
+import '../../core/constants/app_constants.dart';
+
+/// Primary call-to-action used across screens. Deliberately tall so younger
+/// players can hit it without aiming.
 class AppButton extends StatelessWidget {
   const AppButton({
     super.key,
@@ -8,6 +11,7 @@ class AppButton extends StatelessWidget {
     required this.onPressed,
     this.icon,
     this.outlined = false,
+    this.color,
   });
 
   final String label;
@@ -15,14 +19,26 @@ class AppButton extends StatelessWidget {
   final IconData? icon;
   final bool outlined;
 
+  /// Overrides the fill (or outline) colour, e.g. to match a category.
+  final Color? color;
+
   @override
   Widget build(BuildContext context) {
     final child = Row(
       mainAxisAlignment: MainAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (icon != null) ...[Icon(icon, size: 20), const SizedBox(width: 8)],
-        Text(label),
+        if (icon != null) ...[
+          Icon(icon, size: 24),
+          const SizedBox(width: 10),
+        ],
+        Flexible(
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
       ],
     );
 
@@ -30,12 +46,21 @@ class AppButton extends StatelessWidget {
       return OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          minimumSize: const Size.fromHeight(52),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          foregroundColor: color,
+          side: color == null ? null : BorderSide(color: color!, width: 2),
+          minimumSize: const Size.fromHeight(AppConstants.minTouchTarget),
         ),
         child: child,
       );
     }
-    return FilledButton(onPressed: onPressed, child: child);
+
+    return FilledButton(
+      onPressed: onPressed,
+      style: FilledButton.styleFrom(
+        backgroundColor: color,
+        minimumSize: const Size.fromHeight(AppConstants.minTouchTarget),
+      ),
+      child: child,
+    );
   }
 }

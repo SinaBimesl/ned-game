@@ -19,22 +19,24 @@ class StatChip extends StatelessWidget {
     final tint = color ?? scheme.primary;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: tint.withValues(alpha: 0.12),
+        color: tint.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: tint.withValues(alpha: 0.35), width: 1.5),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 18, color: tint),
-          const SizedBox(width: 6),
+          Icon(icon, size: 20, color: tint),
+          const SizedBox(width: 7),
           Text(
             value,
-            style: Theme.of(context)
-                .textTheme
-                .labelLarge
-                ?.copyWith(color: tint, fontWeight: FontWeight.w700),
+            style: TextStyle(
+              color: tint,
+              fontWeight: FontWeight.w800,
+              fontSize: 16,
+            ),
           ),
         ],
       ),

@@ -1,12 +1,63 @@
 import 'package:flutter/material.dart';
 
-/// Brand palette. Both themes are derived from [seed] so new surfaces pick up
-/// consistent tones automatically.
+import '../../data/models/vocabulary_word.dart';
+
+/// Bright, saturated palette. The game is aimed at kids as much as adults, so
+/// the colours stay bold rather than muted.
 class AppColors {
   const AppColors._();
 
-  static const Color seed = Color(0xFF5B5BD6);
-  static const Color correct = Color(0xFF2E9E6B);
-  static const Color wrong = Color(0xFFD1455B);
-  static const Color coin = Color(0xFFE2A32D);
+  static const Color seed = Color(0xFF7C4DFF);
+
+  static const Color violet = Color(0xFF7C4DFF);
+  static const Color sky = Color(0xFF00B0FF);
+  static const Color mint = Color(0xFF00C853);
+  static const Color sunshine = Color(0xFFFFC107);
+  static const Color tangerine = Color(0xFFFF6D00);
+  static const Color coral = Color(0xFFFF5252);
+  static const Color bubblegum = Color(0xFFFF4081);
+  static const Color teal = Color(0xFF00BFA5);
+
+  static const Color correct = mint;
+  static const Color wrong = coral;
+  static const Color coin = sunshine;
+
+  /// Rotating palette used for word placeholders, so a missing image still
+  /// looks deliberate instead of broken.
+  static const List<Color> playful = <Color>[
+    violet,
+    sky,
+    mint,
+    sunshine,
+    tangerine,
+    coral,
+    bubblegum,
+    teal,
+  ];
+
+  /// One bold colour per topic, used on category cards and game headers.
+  static Color forCategory(WordCategory category) {
+    switch (category) {
+      case WordCategory.animals:
+        return tangerine;
+      case WordCategory.numbers:
+        return sky;
+      case WordCategory.colors:
+        return bubblegum;
+      case WordCategory.objects:
+        return teal;
+      case WordCategory.verbs:
+        return violet;
+    }
+  }
+
+  /// Stable colour for [seedText], so the same word always gets the same tile.
+  static Color forWord(String seedText) {
+    if (seedText.isEmpty) return violet;
+    var hash = 0;
+    for (final unit in seedText.codeUnits) {
+      hash = (hash * 31 + unit) & 0x7fffffff;
+    }
+    return playful[hash % playful.length];
+  }
 }

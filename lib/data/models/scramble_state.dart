@@ -1,12 +1,11 @@
 import '../../core/constants/app_constants.dart';
-import 'word.dart';
+import 'game_status.dart';
+import 'vocabulary_word.dart';
 
-enum GameStatus { playing, wordSolved, levelComplete, gameOver }
-
-/// Immutable snapshot of a round. The controller rebuilds this on every move,
-/// so nothing here mutates in place.
-class GameState {
-  const GameState({
+/// Immutable snapshot of a Word Scramble round. The controller rebuilds this on
+/// every move, so nothing here mutates in place.
+class ScrambleState {
+  const ScrambleState({
     required this.words,
     required this.wordIndex,
     required this.tray,
@@ -14,11 +13,25 @@ class GameState {
     required this.lives,
     required this.score,
     required this.level,
+    required this.category,
     required this.status,
     this.lastGuessWrong = false,
   });
 
-  final List<Word> words;
+  /// An empty round, used before a category has been chosen.
+  const ScrambleState.empty()
+      : words = const <VocabularyWord>[],
+        wordIndex = 0,
+        tray = const <String>[],
+        selected = const <int>[],
+        lives = AppConstants.livesPerRound,
+        score = 0,
+        level = 1,
+        category = WordCategory.animals,
+        status = GameStatus.playing,
+        lastGuessWrong = false;
+
+  final List<VocabularyWord> words;
   final int wordIndex;
 
   /// Letter tiles the player can tap, in display order.
@@ -29,11 +42,16 @@ class GameState {
 
   final int lives;
   final int score;
+
+  /// The player's level number, not the age bucket.
   final int level;
+  final WordCategory category;
   final GameStatus status;
   final bool lastGuessWrong;
 
-  Word get currentWord => words[wordIndex];
+  bool get isEmpty => words.isEmpty;
+
+  VocabularyWord get currentWord => words[wordIndex];
 
   String get guess => selected.map((i) => tray[i]).join();
 
@@ -46,20 +64,24 @@ class GameState {
   double get progress => words.isEmpty ? 0 : wordNumber / words.length;
 
   bool get canUseHint =>
-      status == GameStatus.playing && score >= AppConstants.hintCost;
+      status == GameStatus.playing &&
+      !isEmpty &&
+      score >= AppConstants.hintCost &&
+      !isGuessComplete;
 
-  GameState copyWith({
-    List<Word>? words,
+  ScrambleState copyWith({
+    List<VocabularyWord>? words,
     int? wordIndex,
     List<String>? tray,
     List<int>? selected,
     int? lives,
     int? score,
     int? level,
+    WordCategory? category,
     GameStatus? status,
     bool? lastGuessWrong,
   }) {
-    return GameState(
+    return ScrambleState(
       words: words ?? this.words,
       wordIndex: wordIndex ?? this.wordIndex,
       tray: tray ?? this.tray,
@@ -67,6 +89,7 @@ class GameState {
       lives: lives ?? this.lives,
       score: score ?? this.score,
       level: level ?? this.level,
+      category: category ?? this.category,
       status: status ?? this.status,
       lastGuessWrong: lastGuessWrong ?? this.lastGuessWrong,
     );
