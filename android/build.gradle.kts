@@ -1,12 +1,10 @@
 allprojects {
     repositories {
-        // Google's Maven and Maven Central are unreachable from some regions
-        // (they answer 403/404 here), so a mirror is consulted first and the
-        // canonical repositories stay listed as a fallback.
-        maven("https://maven.aliyun.com/repository/google")
-        maven("https://maven.aliyun.com/repository/public")
         google()
         mavenCentral()
+        // Fallback mirrors for development environments with regional restrictions.
+        maven("https://maven.aliyun.com/repository/google")
+        maven("https://maven.aliyun.com/repository/public")
     }
 }
 

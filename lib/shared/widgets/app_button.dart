@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_constants.dart';
 
@@ -28,10 +28,7 @@ class AppButton extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (icon != null) ...[
-          Icon(icon, size: 24),
-          const SizedBox(width: 10),
-        ],
+        if (icon != null) ...[Icon(icon, size: 24), const SizedBox(width: 10)],
         Flexible(
           child: Text(
             label,

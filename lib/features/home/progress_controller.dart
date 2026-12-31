@@ -11,9 +11,9 @@ class Progress {
   final int highScore;
 
   Progress copyWith({int? level, int? highScore}) => Progress(
-        level: level ?? this.level,
-        highScore: highScore ?? this.highScore,
-      );
+    level: level ?? this.level,
+    highScore: highScore ?? this.highScore,
+  );
 }
 
 class ProgressController extends Notifier<Progress> {

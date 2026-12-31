@@ -8,6 +8,7 @@ class AppRoutes {
   static const String splash = 'splash';
   static const String age = 'age';
   static const String home = 'home';
+  static const String learn = 'learn';
   static const String category = 'category';
   static const String scramble = 'scramble';
   static const String order = 'order';

@@ -10,12 +10,12 @@ import 'verb_words.dart';
 /// this one and registering it here.
 const Map<WordCategory, List<VocabularyWord>> kWordsByCategory =
     <WordCategory, List<VocabularyWord>>{
-  WordCategory.animals: kAnimalWords,
-  WordCategory.numbers: kNumberWords,
-  WordCategory.colors: kColorWords,
-  WordCategory.objects: kObjectWords,
-  WordCategory.verbs: kVerbWords,
-};
+      WordCategory.animals: kAnimalWords,
+      WordCategory.numbers: kNumberWords,
+      WordCategory.colors: kColorWords,
+      WordCategory.objects: kObjectWords,
+      WordCategory.verbs: kVerbWords,
+    };
 
 /// Flat, read-only view of the whole database. Each entry still knows its own
 /// [VocabularyWord.category], so this stays usable for mixed-category rounds.

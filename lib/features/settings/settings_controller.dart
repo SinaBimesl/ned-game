@@ -17,7 +17,7 @@ class SettingsController extends Notifier<GameSettings> {
   GameSettings build() {
     final prefs = ref.read(sharedPreferencesProvider);
     final settings = GameSettings(
-      musicEnabled: prefs.getBool(AppConstants.keyMusicEnabled) ?? true,
+      musicEnabled: prefs.getBool(AppConstants.keyMusicEnabled) ?? false,
       soundEnabled: prefs.getBool(AppConstants.keySoundEnabled) ?? true,
       languageCode: prefs.getString(AppConstants.keyLanguageCode) ?? 'en',
       ageLevel: difficultyLevelFromName(

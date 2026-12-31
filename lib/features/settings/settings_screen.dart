@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/app_constants.dart';
@@ -6,15 +6,11 @@ import '../../core/constants/app_strings.dart';
 import '../../core/theme/category_style.dart';
 import '../../data/models/vocabulary_word.dart';
 import '../home/progress_controller.dart';
+import '../learn/learning_controller.dart';
 import 'settings_controller.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
-
-  static const Map<String, String> _languages = <String, String>{
-    'en': 'English',
-    'fa': 'فارسی',
-  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -28,13 +24,8 @@ class SettingsScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(AppConstants.pagePadding),
         children: [
           SwitchListTile(
-            title: const Text(AppStrings.music),
-            secondary: const Icon(Icons.music_note_rounded),
-            value: settings.musicEnabled,
-            onChanged: controller.setMusicEnabled,
-          ),
-          SwitchListTile(
             title: const Text(AppStrings.sound),
+            subtitle: const Text('Effects and English pronunciation'),
             secondary: const Icon(Icons.volume_up_rounded),
             value: settings.soundEnabled,
             onChanged: controller.setSoundEnabled,
@@ -63,24 +54,6 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           const Divider(height: 32),
-          _SectionLabel(AppStrings.language),
-          RadioGroup<String>(
-            groupValue: settings.languageCode,
-            onChanged: (value) {
-              if (value != null) controller.setLanguage(value);
-            },
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (final entry in _languages.entries)
-                  RadioListTile<String>(
-                    title: Text(entry.value),
-                    value: entry.key,
-                  ),
-              ],
-            ),
-          ),
-          const Divider(height: 32),
           ListTile(
             leading: const Icon(Icons.restart_alt_rounded),
             title: const Text(AppStrings.resetProgress),
@@ -91,8 +64,9 @@ class SettingsScreen extends ConsumerWidget {
           Center(
             child: Text(
               '${AppConstants.appName} - ${AppConstants.tagline}',
-              style: theme.textTheme.bodySmall
-                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
         ],
@@ -106,7 +80,7 @@ class SettingsScreen extends ConsumerWidget {
       builder: (context) => AlertDialog(
         title: const Text('Reset progress?'),
         content: const Text(
-          'Your level and best score will be set back to the start.',
+          'Your level, best score and learned words will be reset.',
         ),
         actions: [
           TextButton(
@@ -123,6 +97,7 @@ class SettingsScreen extends ConsumerWidget {
 
     if (confirmed ?? false) {
       await ref.read(progressControllerProvider.notifier).reset();
+      await ref.read(learningControllerProvider.notifier).reset();
     }
   }
 }

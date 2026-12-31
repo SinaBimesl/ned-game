@@ -24,8 +24,9 @@ class SelectedMode extends Notifier<GameMode> {
   void select(GameMode mode) => state = mode;
 }
 
-final selectedModeProvider =
-    NotifierProvider<SelectedMode, GameMode>(SelectedMode.new);
+final selectedModeProvider = NotifierProvider<SelectedMode, GameMode>(
+  SelectedMode.new,
+);
 
 /// The outcome of the most recently finished game, read by the result and
 /// level-complete screens.
@@ -38,5 +39,6 @@ class LastRoundResult extends Notifier<RoundResult?> {
   void clear() => state = null;
 }
 
-final lastRoundResultProvider =
-    NotifierProvider<LastRoundResult, RoundResult?>(LastRoundResult.new);
+final lastRoundResultProvider = NotifierProvider<LastRoundResult, RoundResult?>(
+  LastRoundResult.new,
+);

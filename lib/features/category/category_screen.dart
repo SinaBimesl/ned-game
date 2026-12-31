@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -31,10 +31,7 @@ class CategoryScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(AppConstants.pagePadding),
           children: [
-            Text(
-              AppStrings.chooseGame,
-              style: theme.textTheme.titleMedium,
-            ),
+            Text(AppStrings.chooseGame, style: theme.textTheme.titleMedium),
             const SizedBox(height: 10),
             Row(
               children: [
@@ -48,16 +45,12 @@ class CategoryScreen extends ConsumerWidget {
                           .select(option),
                     ),
                   ),
-                  if (option != GameMode.values.last)
-                    const SizedBox(width: 12),
+                  if (option != GameMode.values.last) const SizedBox(width: 12),
                 ],
               ],
             ),
             const SizedBox(height: 24),
-            Text(
-              AppStrings.chooseCategory,
-              style: theme.textTheme.titleMedium,
-            ),
+            Text(AppStrings.chooseCategory, style: theme.textTheme.titleMedium),
             const SizedBox(height: 10),
             for (final category in WordCategory.values) ...[
               _CategoryCard(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_constants.dart';
 
@@ -27,10 +27,12 @@ class LetterTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final background = highlight ??
+    final background =
+        highlight ??
         (used ? scheme.surfaceContainerHighest : scheme.primaryContainer);
-    final foreground =
-        highlight != null ? Colors.white : scheme.onPrimaryContainer;
+    final foreground = highlight != null
+        ? Colors.white
+        : scheme.onPrimaryContainer;
     final enabled = onTap != null && !used;
 
     return Semantics(

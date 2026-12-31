@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/vocabulary_word.dart';
 
@@ -7,15 +7,15 @@ import '../../data/models/vocabulary_word.dart';
 class AppColors {
   const AppColors._();
 
-  static const Color seed = Color(0xFF7C4DFF);
+  static const Color seed = Color(0xFF167D70);
 
-  static const Color violet = Color(0xFF7C4DFF);
+  static const Color violet = Color(0xFF167D70);
   static const Color sky = Color(0xFF00B0FF);
   static const Color mint = Color(0xFF00C853);
   static const Color sunshine = Color(0xFFFFC107);
   static const Color tangerine = Color(0xFFFF6D00);
   static const Color coral = Color(0xFFFF5252);
-  static const Color bubblegum = Color(0xFFFF4081);
+  static const Color bubblegum = Color(0xFF71CDB1);
   static const Color teal = Color(0xFF00BFA5);
 
   static const Color correct = mint;

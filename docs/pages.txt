@@ -1,8 +1,14 @@
-splash screen
-age selection screen --------> kids - teen - adult
-home screen ------------------> username - level - score - setting - profile - coins - buttons - road map
-category screen
-game screen
-result screen -----> win / lose
-level complete screen
-setting screen -----> music - sound - language
+Current implemented screens
+
+Splash
+Age selection with child, teen and adult word pools
+Home with level, best score and Word studio progress
+Category selection with spelling and alphabetical ordering modes
+Spelling game
+Alphabetical ordering game
+Word studio with picture cards, pronunciation and revealable meanings
+Result
+Level complete
+Settings with sound, age selection and progress reset
+
+See docs/PLAN.md for pending validation and release work.

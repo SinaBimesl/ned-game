@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -10,6 +10,7 @@ import 'features/category/category_screen.dart';
 import 'features/game/order/order_screen.dart';
 import 'features/game/scramble/scramble_screen.dart';
 import 'features/home/home_screen.dart';
+import 'features/learn/learn_screen.dart';
 import 'features/level_complete/level_complete_screen.dart';
 import 'features/result/result_screen.dart';
 import 'features/settings/settings_screen.dart';
@@ -21,6 +22,11 @@ final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: AppRoutes.splashPath,
     routes: <RouteBase>[
+      GoRoute(
+        path: '/learn',
+        name: AppRoutes.learn,
+        builder: (context, state) => const LearnScreen(),
+      ),
       GoRoute(
         path: AppRoutes.splashPath,
         name: AppRoutes.splash,

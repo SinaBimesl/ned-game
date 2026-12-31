@@ -16,8 +16,8 @@ typedef WordLookup = List<VocabularyWord> Function(
 /// Serves puzzles to the games out of the vocabulary database.
 class WordRepository {
   WordRepository({WordLookup? lookup, Random? random})
-      : _lookup = lookup ?? wordsFor,
-        _random = random ?? Random();
+    : _lookup = lookup ?? wordsFor,
+      _random = random ?? Random();
 
   final WordLookup _lookup;
   final Random _random;
@@ -55,21 +55,20 @@ class WordRepository {
   }
 
   /// Sets of words for a Word Order level, each set shuffled for display.
-  ///
-  /// Returns fewer sets than asked for only when the category cannot supply
-  /// enough distinct words, which the bundled database always can.
+  /// Words may repeat between sets so that small age pools remain suitable
+  /// for the learner. Each individual set always contains distinct words.
   List<List<VocabularyWord>> orderRoundsFor(
     WordCategory category,
     DifficultyLevel level, {
     int rounds = AppConstants.orderRoundsPerLevel,
     int wordsPerRound = AppConstants.wordsPerOrderRound,
   }) {
-    final wanted = rounds * wordsPerRound;
-    final drawn = wordsForRound(category, level, count: wanted);
+    if (rounds <= 0 || wordsPerRound <= 0) return [];
     final sets = <List<VocabularyWord>>[];
-    for (var i = 0; i + wordsPerRound <= drawn.length; i += wordsPerRound) {
-      sets.add(drawn.sublist(i, i + wordsPerRound));
-      if (sets.length == rounds) break;
+    for (var i = 0; i < rounds; i++) {
+      final drawn = wordsForRound(category, level, count: wordsPerRound);
+      if (drawn.length < wordsPerRound) break;
+      sets.add(drawn);
     }
     return sets;
   }

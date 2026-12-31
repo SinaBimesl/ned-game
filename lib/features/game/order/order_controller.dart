@@ -136,7 +136,9 @@ class OrderController extends Notifier<OrderState> {
     final progress = ref.read(progressControllerProvider);
     final isNewBest = state.score > progress.highScore;
 
-    ref.read(lastRoundResultProvider.notifier).record(
+    ref
+        .read(lastRoundResultProvider.notifier)
+        .record(
           RoundResult(
             mode: GameMode.order,
             category: state.category,
@@ -156,5 +158,6 @@ class OrderController extends Notifier<OrderState> {
   }
 }
 
-final orderControllerProvider =
-    NotifierProvider<OrderController, OrderState>(OrderController.new);
+final orderControllerProvider = NotifierProvider<OrderController, OrderState>(
+  OrderController.new,
+);

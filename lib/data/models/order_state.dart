@@ -19,15 +19,15 @@ class OrderState {
 
   /// An empty game, used before a category has been chosen.
   const OrderState.empty()
-      : rounds = const <List<VocabularyWord>>[],
-        roundIndex = 0,
-        picked = const <int>[],
-        lives = AppConstants.livesPerRound,
-        score = 0,
-        level = 1,
-        category = WordCategory.animals,
-        status = GameStatus.playing,
-        lastPickWrong = false;
+    : rounds = const <List<VocabularyWord>>[],
+      roundIndex = 0,
+      picked = const <int>[],
+      lives = AppConstants.livesPerRound,
+      score = 0,
+      level = 1,
+      category = WordCategory.animals,
+      status = GameStatus.playing,
+      lastPickWrong = false;
 
   /// Each entry is one set of words, already in the shuffled display order.
   final List<List<VocabularyWord>> rounds;

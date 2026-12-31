@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_colors.dart';
@@ -31,9 +31,7 @@ class LivesRow extends StatelessWidget {
             child: Icon(
               filled ? Icons.favorite_rounded : Icons.favorite_border_rounded,
               size: size,
-              color: filled
-                  ? AppColors.wrong
-                  : scheme.outlineVariant,
+              color: filled ? AppColors.wrong : scheme.outlineVariant,
             ),
           );
         }),

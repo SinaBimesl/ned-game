@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ned_word/core/audio/audio_service.dart';
 import 'package:ned_word/data/models/vocabulary_word.dart';
@@ -20,7 +20,9 @@ Future<void> pumpWordImage(
   await tester.pumpWidget(
     MaterialApp(
       home: Scaffold(
-        body: Center(child: WordImage(word: _cat, showWord: showWord)),
+        body: Center(
+          child: WordImage(word: _cat, showWord: showWord),
+        ),
       ),
     ),
   );
@@ -28,16 +30,15 @@ Future<void> pumpWordImage(
 }
 
 void main() {
-  group('WordImage placeholder', () {
-    testWidgets('renders the word on a coloured tile when art is missing',
-        (tester) async {
+  group('WordImage artwork', () {
+    testWidgets('renders bundled art without spelling the answer', (
+      tester,
+    ) async {
       await pumpWordImage(tester, showWord: true);
 
-      // No artwork is bundled, so the fallback must be what renders - and it
-      // must not throw while doing it.
       expect(tester.takeException(), isNull);
-      expect(find.text('CAT'), findsOneWidget);
-      expect(find.byIcon(Icons.pets_rounded), findsOneWidget);
+      expect(find.text('CAT'), findsNothing);
+      expect(find.byType(Image), findsOneWidget);
     });
 
     testWidgets('hides the word when it is the answer', (tester) async {
@@ -45,14 +46,17 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.text('CAT'), findsNothing);
-      expect(find.text('?'), findsOneWidget);
+      expect(find.text('?'), findsNothing);
+      expect(find.byType(Image), findsOneWidget);
     });
 
     testWidgets('survives every word in the database', (tester) async {
       for (final word in kAllWords) {
         await tester.pumpWidget(
           MaterialApp(
-            home: Scaffold(body: Center(child: WordImage(word: word))),
+            home: Scaffold(
+              body: Center(child: WordImage(word: word)),
+            ),
           ),
         );
         await tester.pump();
@@ -70,8 +74,11 @@ void main() {
       // situation as running on a platform it does not implement. Every call
       // must still complete rather than hang or escape an exception.
       await audio.playTap();
-      expect(audio.isUnavailable, isTrue,
-          reason: 'the first failure should write audio off');
+      expect(
+        audio.isUnavailable,
+        isTrue,
+        reason: 'the first failure should write audio off',
+      );
 
       // Once latched, later calls return immediately instead of stalling again.
       final watch = Stopwatch()..start();

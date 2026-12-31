@@ -4,11 +4,14 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.6.0
+  sdk: ^3.14.0
+  flutter: ">=3.50.4"
 
 dependencies:
   flutter:
     sdk: flutter
+  cupertino_icons: ^1.0.8
+  material_ui: ^1.14.0
   flutter_riverpod: ^2.6.1
   just_audio: ^0.9.42
   shared_preferences: ^2.3.3
@@ -21,7 +24,14 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  fonts:
+    - family: NedArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic.ttf
   assets:
+    - assets/fonts/OFL.txt
     - assets/audio/
     - assets/audio/words/
     - assets/images/words/
+    - assets/images/brand/
+    - assets/images/atlases/

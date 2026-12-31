@@ -13,7 +13,9 @@ import 'test_helpers.dart';
 /// Taps the letters that spell the current answer.
 void solveCurrentWord(ProviderContainer container) {
   final controller = container.read(scrambleControllerProvider.notifier);
-  for (final index in correctPicks(container.read(scrambleControllerProvider))) {
+  for (final index in correctPicks(
+    container.read(scrambleControllerProvider),
+  )) {
     controller.selectTile(index);
   }
 }

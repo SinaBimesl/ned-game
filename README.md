@@ -1,48 +1,58 @@
 # Ned Word
 
-A Flutter word game: read the clue, tap letters from the tray to spell the answer.
+An English vocabulary game built with Flutter for children, teens and adults. It contains 114 words across animals, numbers, colors, everyday objects and actions.
 
-## Structure
+- **Word Scramble** practises spelling from a picture and letter tiles.
+- **Word Order** practises alphabetical order. Each set stays within the selected age pool. Words can repeat between sets.
+- **Word studio** introduces picture cards, English pronunciation and Persian meanings. Reveal the answer, then mark the words you know. Learned words persist locally.
+- Game levels, sound preferences and best scores stay on the device. Settings can reset progress and learned words.
 
-```
-lib/
-  main.dart                 app entry, loads SharedPreferences
-  app.dart                  MaterialApp.router + GoRouter routes
-  core/
-    theme/                  color palette and ThemeData
-    constants/              gameplay tuning, prefs keys, UI strings
-    audio/                  just_audio wrapper for music and effects
-  data/
-    models/                 Word, GameState, GameSettings
-    words/                  word bank + WordRepository
-  features/
-    home/                   home screen, persisted progress
-    game/                   game screen, GameController, game widgets
-    settings/               settings screen and controller
-  shared/
-    widgets/                buttons, stat chips, letter tiles
-```
+The interface is English with Persian learning hints and meanings. Age groups choose vocabulary complexity and do not assess proficiency. No account or backend is required.
 
-State management is Riverpod (`NotifierProvider`), routing is `go_router`,
-persistence is `shared_preferences`, audio is `just_audio`.
+## Development
 
-## Getting started
+Use the existing checkout. Android and web platform folders are included. The verified Cloud toolchain is Flutter 3.50.4, Dart 3.14.4, JDK 21, Android SDK 36 and NDK 28.2.13676358. Material widgets use Flutter's official `material_ui` package. The application lockfile is retained for reproducible dependency resolution.
 
-Platform folders (`android/`, `ios/`, `web/`) are not in the repo yet. With the
-Flutter SDK installed, generate them in place:
+In this Cloud environment, activate the retained tools and writable caches first.
 
 ```bash
-flutter create --platforms=android,ios,web --project-name ned_word .
-flutter pub get
-flutter run
-```
-
-`flutter create` will not touch existing files under `lib/`. It may rewrite
-`pubspec.yaml`, so check `git diff pubspec.yaml` afterwards and restore the
-dependency list if needed.
-
-## Tests
-
-```bash
+source tool/cloud-env.sh
+python3 tool/configure_gradle_proxy.py
+flutter pub get --enforce-lockfile
+flutter analyze
 flutter test
 ```
+
+Run on an available supported Android device with `flutter run`. Build separate Release APKs to reduce the download needed by each architecture.
+
+```bash
+flutter build apk --release --split-per-abi --no-pub
+```
+
+The web build bundles its graphics renderer and Arabic font locally.
+
+```bash
+flutter build web --release --no-web-resources-cdn --no-wasm-dry-run
+```
+
+## Sound and offline learning
+
+Three bundled WAV files provide short interface feedback. Android pronunciation uses the device's Text-to-speech engine with an English voice, preferring an offline voice. Install an English voice through Android Text-to-speech settings if needed. The Listen button explains unavailable speech and muted sound.
+
+Web pronunciation uses browser speech synthesis and checks that an English voice is available. Voice availability and network needs depend on the browser and installed voices. Vocabulary, illustrations, learning hints and saved progress are local. There is no background soundtrack.
+
+## Artwork and size
+
+The fox logo and the animal, object and action illustrations were generated for this project. Three four-column, six-row sheets share the pictures. Colors and numbers use lightweight Flutter rendering. Noto Sans Arabic is bundled under the SIL Open Font License in `assets/fonts/OFL.txt`. The license accompanies the font in the packaged assets.
+
+Source images, fonts and effects occupy approximately 6.5 MiB. Final APK sizes and checksums are recorded in [the delivery report](docs/delivery.md). These are separate measurements.
+
+## Validation and release status
+
+Static analysis passes and all 59 Flutter tests pass. A real Chromium smoke test covers learning, the spelling board, a complete ordering level and persistence after reload. Android Release APKs build successfully.
+
+Android runtime testing is blocked by this Cloud machine's unsupported software emulator setup. The emulator failed in Android system services before the game ran. Physical-device speech quality, startup, memory and low-end responsiveness remain unverified.
+
+The APKs retain the existing example application ID and debug signing configuration. They are test builds compiled in Release mode. Store publication needs the owner's identity and signing configuration. No GitHub push or store publication has been performed.
+
+See [the checklist](docs/PLAN.md), [validation details](docs/development-validation.md) and [the delivery report](docs/delivery.md).

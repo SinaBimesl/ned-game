@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ned_word/app.dart';
@@ -28,7 +28,9 @@ Future<void> bootApp(
 
 /// Advances past the splash timer and settles the transition.
 Future<void> leaveSplash(WidgetTester tester) async {
-  await tester.pump(AppConstants.splashDelay + const Duration(milliseconds: 50));
+  await tester.pump(
+    AppConstants.splashDelay + const Duration(milliseconds: 50),
+  );
   await tester.pumpAndSettle();
 }
 
@@ -42,8 +44,9 @@ void main() {
     expect(find.text(AppStrings.kids), findsOneWidget);
   });
 
-  testWidgets('splash skips age selection for a returning player',
-      (tester) async {
+  testWidgets('splash skips age selection for a returning player', (
+    tester,
+  ) async {
     await bootApp(
       tester,
       prefs: <String, Object>{AppConstants.keyAgeLevel: 'teens'},
@@ -116,6 +119,38 @@ void main() {
 
     expect(find.text(AppStrings.settings), findsWidgets);
     expect(find.text(AppStrings.ageGroup), findsOneWidget);
-    expect(find.text(AppStrings.music), findsOneWidget);
+    expect(find.text(AppStrings.sound), findsOneWidget);
+  });
+  testWidgets('word studio reveals meanings and saves learned words', (
+    tester,
+  ) async {
+    await bootApp(
+      tester,
+      prefs: <String, Object>{AppConstants.keyAgeLevel: 'kids'},
+    );
+    await leaveSplash(tester);
+    await tester.scrollUntilVisible(find.text('Word studio'), 250);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Word studio'));
+    await tester.pumpAndSettle();
+    expect(find.text('What is this?'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Reveal word · نمایش معنی'), 200);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Reveal word · نمایش معنی'));
+    await tester.pumpAndSettle();
+    expect(find.text('cat'), findsOneWidget);
+    expect(find.text('گربه'), findsOneWidget);
+    await tester.ensureVisible(find.text('I know this word'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('I know this word'));
+    await tester.pumpAndSettle();
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getStringList('learning.known_words'), contains('cat'));
+    await tester.ensureVisible(find.text('Next word'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Next word'));
+    await tester.pumpAndSettle();
+    expect(find.text('What is this?'), findsOneWidget);
+    expect(find.text('گربه'), findsNothing);
   });
 }

@@ -58,5 +58,6 @@ class AppStrings {
   static const String language = 'Language';
   static const String ageGroup = 'Age group';
   static const String resetProgress = 'Reset progress';
-  static const String resetBlurb = 'Clears your level and best score';
+  static const String resetBlurb =
+      'Clears your level, best score and learned words';
 }

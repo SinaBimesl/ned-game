@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
 
 import '../../data/models/vocabulary_word.dart';
+import '../speech/speech.dart' as speech;
 
 /// Which player a sound goes to, so effects, speech and music never cut each
 /// other off.
@@ -28,9 +29,9 @@ class AudioService {
   AudioService();
 
   static const String silenceAsset = 'assets/audio/silence.wav';
-  static const String correctAsset = 'assets/audio/correct.mp3';
-  static const String wrongAsset = 'assets/audio/wrong.mp3';
-  static const String tapAsset = 'assets/audio/tap.mp3';
+  static const String correctAsset = 'assets/audio/correct.wav';
+  static const String wrongAsset = 'assets/audio/wrong.wav';
+  static const String tapAsset = 'assets/audio/tap.wav';
   static const String themeAsset = 'assets/audio/theme.mp3';
 
   /// How long any single platform call may take before it is written off.
@@ -42,6 +43,7 @@ class AudioService {
   bool _platformUnavailable = false;
 
   bool soundEnabled = true;
+  bool lastSpeechWorked = true;
   bool musicEnabled = true;
 
   /// Whether audio has been written off for this session.
@@ -53,10 +55,13 @@ class AudioService {
 
   Future<void> playTap() => _playEffect(tapAsset);
 
-  /// Plays the pronunciation recorded for [word], or silence if there is none.
+  /// Uses device speech, falling back to an optional bundled recording.
   Future<void> playWord(VocabularyWord word) async {
     if (!soundEnabled) return;
-    await _playWithFallback(_Track.speech, word.audioPath);
+    lastSpeechWorked = await speech.speak(word.word);
+    if (!lastSpeechWorked) {
+      await _playWithFallback(_Track.speech, word.audioPath);
+    }
   }
 
   Future<void> startMusic({String asset = themeAsset}) async {
@@ -75,6 +80,7 @@ class AudioService {
   }
 
   Future<void> dispose() async {
+    await speech.stopSpeech();
     for (final player in _players.values) {
       try {
         await player.dispose().timeout(callTimeout);
@@ -97,7 +103,8 @@ class AudioService {
   }
 
   /// Returns whether [asset] actually started. Never throws, never hangs.
-  Future<bool> _tryPlay(_Track track, String asset) => _run(track, (player) async {
+  Future<bool> _tryPlay(_Track track, String asset) =>
+      _run(track, (player) async {
         await player.stop().timeout(callTimeout);
         await player.setAsset(asset).timeout(callTimeout);
         // Not awaited: this future only completes when the clip finishes, and
@@ -190,7 +197,9 @@ class SilentAudioService extends AudioService {
   Future<void> stopMusic() async {}
 
   @override
-  Future<void> dispose() async {}
+  Future<void> dispose() async {
+    await speech.stopSpeech();
+  }
 }
 
 final audioServiceProvider = Provider<AudioService>((ref) {

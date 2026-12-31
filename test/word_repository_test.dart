@@ -28,10 +28,7 @@ void main() {
         WordCategory.animals,
         DifficultyLevel.kids,
       );
-      expect(
-        words.every((word) => word.level == DifficultyLevel.kids),
-        isTrue,
-      );
+      expect(words.every((word) => word.level == DifficultyLevel.kids), isTrue);
     });
 
     test('tops up from other levels when the bucket is too small', () {
@@ -51,15 +48,22 @@ void main() {
       );
     });
 
-    test('order rounds are full, distinct sets', () {
+    test('ordering sets remain distinct within each selected age pool', () {
       for (final category in WordCategory.values) {
-        final rounds = repo.orderRoundsFor(category, DifficultyLevel.kids);
-        expect(rounds, hasLength(AppConstants.orderRoundsPerLevel));
-        final seen = <String>{};
-        for (final round in rounds) {
-          expect(round, hasLength(AppConstants.wordsPerOrderRound));
-          for (final word in round) {
-            expect(seen.add(word.word), isTrue, reason: 'repeat ${word.word}');
+        for (final level in DifficultyLevel.values) {
+          final rounds = repo.orderRoundsFor(category, level);
+          expect(rounds, hasLength(AppConstants.orderRoundsPerLevel));
+          for (final round in rounds) {
+            expect(round, hasLength(AppConstants.wordsPerOrderRound));
+            expect(
+              round.map((word) => word.word).toSet(),
+              hasLength(round.length),
+            );
+            expect(
+              round.every((word) => word.level == level),
+              isTrue,
+              reason: '${category.name}/${level.name} must keep its difficulty',
+            );
           }
         }
       }
@@ -78,8 +82,11 @@ void main() {
       expect(tray, hasLength(word.length + 4));
       final remaining = List<String>.from(tray);
       for (final letter in word.letters) {
-        expect(remaining.remove(letter), isTrue,
-            reason: 'tray is missing $letter');
+        expect(
+          remaining.remove(letter),
+          isTrue,
+          reason: 'tray is missing $letter',
+        );
       }
     });
 
@@ -89,10 +96,7 @@ void main() {
         repo.extraLettersForLevel(1 + AppConstants.levelsPerStep),
         AppConstants.trayExtraLetters + 1,
       );
-      expect(
-        repo.extraLettersForLevel(500),
-        AppConstants.trayExtraLetters + 4,
-      );
+      expect(repo.extraLettersForLevel(500), AppConstants.trayExtraLetters + 4);
     });
 
     test('a custom lookup replaces the bundled database', () {

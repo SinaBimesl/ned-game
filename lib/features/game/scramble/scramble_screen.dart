@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -12,6 +12,8 @@ import '../../../data/models/scramble_state.dart';
 import '../../../shared/widgets/app_button.dart';
 import '../../../shared/widgets/stat_chip.dart';
 import '../../../shared/widgets/word_image.dart';
+import '../../../shared/widgets/pronunciation_button.dart';
+import '../../../data/words/word_meanings.dart';
 import '../widgets/answer_slots.dart';
 import '../widgets/empty_game_notice.dart';
 import '../widgets/game_header.dart';
@@ -60,11 +62,7 @@ class ScrambleScreen extends ConsumerWidget {
       body: SafeArea(
         child: state.isEmpty
             ? const EmptyGameNotice()
-            : _ScrambleBody(
-                state: state,
-                controller: controller,
-                color: color,
-              ),
+            : _ScrambleBody(state: state, controller: controller, color: color),
       ),
     );
   }
@@ -106,23 +104,23 @@ class _ScrambleBody extends StatelessWidget {
           const SizedBox(height: 20),
           // The word itself stays hidden until it is solved, so the picture
           // placeholder cannot give the answer away.
-          WordImage(
-            word: state.currentWord,
-            size: 150,
-            showWord: solved,
-          ),
+          WordImage(word: state.currentWord, size: 150, showWord: solved),
           const SizedBox(height: 10),
-          TextButton.icon(
-            onPressed: controller.speakCurrentWord,
-            icon: const Icon(Icons.volume_up_rounded),
-            label: const Text(AppStrings.listen),
-          ),
+          PronunciationButton(word: state.currentWord),
+          if (solved)
+            Text(
+              wordMeanings[state.currentWord.word] ?? '',
+              textDirection: TextDirection.rtl,
+              style: theme.textTheme.titleLarge,
+            ),
           const SizedBox(height: 6),
           Text(
             solved ? AppStrings.correct : AppStrings.scrambleBlurb,
             textAlign: TextAlign.center,
             style: theme.textTheme.titleMedium?.copyWith(
-              color: solved ? AppColors.correct : theme.colorScheme.onSurfaceVariant,
+              color: solved
+                  ? AppColors.correct
+                  : theme.colorScheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 18),
@@ -167,8 +165,9 @@ class _ScrambleBody extends StatelessWidget {
             const SizedBox(height: 14),
             Text(
               AppStrings.tryAgain,
-              style: theme.textTheme.titleMedium
-                  ?.copyWith(color: AppColors.wrong),
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: AppColors.wrong,
+              ),
             ),
           ],
         ],

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -59,11 +59,7 @@ class OrderScreen extends ConsumerWidget {
       body: SafeArea(
         child: state.isEmpty
             ? const EmptyGameNotice()
-            : _OrderBody(
-                state: state,
-                controller: controller,
-                color: color,
-              ),
+            : _OrderBody(state: state, controller: controller, color: color),
       ),
     );
   }
@@ -143,8 +139,9 @@ class _OrderBody extends StatelessWidget {
                     label: AppStrings.clear,
                     icon: Icons.backspace_rounded,
                     outlined: true,
-                    onPressed:
-                        state.picked.isEmpty ? null : controller.clearPicks,
+                    onPressed: state.picked.isEmpty
+                        ? null
+                        : controller.clearPicks,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -163,8 +160,9 @@ class _OrderBody extends StatelessWidget {
             Text(
               'Wrong order - start this set again',
               textAlign: TextAlign.center,
-              style: theme.textTheme.titleMedium
-                  ?.copyWith(color: AppColors.wrong),
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: AppColors.wrong,
+              ),
             ),
           ],
         ],

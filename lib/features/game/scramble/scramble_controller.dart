@@ -177,7 +177,9 @@ class ScrambleController extends Notifier<ScrambleState> {
     final progress = ref.read(progressControllerProvider);
     final isNewBest = state.score > progress.highScore;
 
-    ref.read(lastRoundResultProvider.notifier).record(
+    ref
+        .read(lastRoundResultProvider.notifier)
+        .record(
           RoundResult(
             mode: GameMode.scramble,
             category: state.category,
@@ -198,6 +200,4 @@ class ScrambleController extends Notifier<ScrambleState> {
 }
 
 final scrambleControllerProvider =
-    NotifierProvider<ScrambleController, ScrambleState>(
-  ScrambleController.new,
-);
+    NotifierProvider<ScrambleController, ScrambleState>(ScrambleController.new);

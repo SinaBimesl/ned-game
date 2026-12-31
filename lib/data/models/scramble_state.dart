@@ -20,16 +20,16 @@ class ScrambleState {
 
   /// An empty round, used before a category has been chosen.
   const ScrambleState.empty()
-      : words = const <VocabularyWord>[],
-        wordIndex = 0,
-        tray = const <String>[],
-        selected = const <int>[],
-        lives = AppConstants.livesPerRound,
-        score = 0,
-        level = 1,
-        category = WordCategory.animals,
-        status = GameStatus.playing,
-        lastGuessWrong = false;
+    : words = const <VocabularyWord>[],
+      wordIndex = 0,
+      tray = const <String>[],
+      selected = const <int>[],
+      lives = AppConstants.livesPerRound,
+      score = 0,
+      level = 1,
+      category = WordCategory.animals,
+      status = GameStatus.playing,
+      lastGuessWrong = false;
 
   final List<VocabularyWord> words;
   final int wordIndex;

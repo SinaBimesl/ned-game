@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Compact label + value pill used for score, lives and level readouts.
 class StatChip extends StatelessWidget {

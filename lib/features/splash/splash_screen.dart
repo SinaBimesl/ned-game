@@ -1,10 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/audio/audio_service.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_colors.dart';
@@ -25,8 +24,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    // Kick the theme music off once, if the player left it enabled.
-    ref.read(audioServiceProvider).startMusic();
+    // Apply saved sound preferences before the first interaction.
+    ref.read(settingsControllerProvider);
     _timer = Timer(AppConstants.splashDelay, _advance);
   }
 
@@ -58,10 +57,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
             tween: Tween<double>(begin: 0.7, end: 1),
             duration: const Duration(milliseconds: 700),
             curve: Curves.easeOutBack,
-            builder: (context, scale, child) => Transform.scale(
-              scale: scale,
-              child: child,
-            ),
+            builder: (context, scale, child) =>
+                Transform.scale(scale: scale, child: child),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -80,13 +77,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                       ),
                     ],
                   ),
-                  child: const Text(
-                    'Aa',
-                    style: TextStyle(
-                      fontSize: 56,
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.violet,
-                    ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(36),
+                    child: Image.asset('assets/images/brand/logo.png'),
                   ),
                 ),
                 const SizedBox(height: 28),

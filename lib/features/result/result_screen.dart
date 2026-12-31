@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -23,9 +23,9 @@ class ResultScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(result?.won ?? false
-            ? AppStrings.levelComplete
-            : AppStrings.gameOver),
+        title: Text(
+          result?.won ?? false ? AppStrings.levelComplete : AppStrings.gameOver,
+        ),
         automaticallyImplyLeading: false,
       ),
       body: SafeArea(
@@ -104,8 +104,9 @@ class _ResultBody extends ConsumerWidget {
               ? 'You finished level ${result.levelNumber}.'
               : 'You ran out of lives on level ${result.levelNumber}.',
           textAlign: TextAlign.center,
-          style: theme.textTheme.bodyLarge
-              ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          style: theme.textTheme.bodyLarge?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
         ),
         const SizedBox(height: 22),
         Card(
@@ -115,13 +116,16 @@ class _ResultBody extends ConsumerWidget {
               children: [
                 Text(
                   '${result.score}',
-                  style: theme.textTheme.displaySmall
-                      ?.copyWith(color: accent, fontWeight: FontWeight.w900),
+                  style: theme.textTheme.displaySmall?.copyWith(
+                    color: accent,
+                    fontWeight: FontWeight.w900,
+                  ),
                 ),
                 Text(
                   AppStrings.score.toUpperCase(),
-                  style: theme.textTheme.labelLarge
-                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 Wrap(
@@ -149,8 +153,9 @@ class _ResultBody extends ConsumerWidget {
                   const SizedBox(height: 14),
                   Text(
                     'New personal best!',
-                    style: theme.textTheme.titleMedium
-                        ?.copyWith(color: AppColors.coin),
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: AppColors.coin,
+                    ),
                   ),
                 ],
               ],

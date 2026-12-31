@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../data/models/game_status.dart';
@@ -16,7 +16,8 @@ class AnswerSlots extends StatelessWidget {
     if (state.isEmpty) return const SizedBox.shrink();
 
     final guess = state.guess;
-    final solved = state.status == GameStatus.stepSolved ||
+    final solved =
+        state.status == GameStatus.stepSolved ||
         state.status == GameStatus.levelComplete;
     final slots = state.currentWord.length;
     final size = slots > 7 ? 46.0 : 60.0;

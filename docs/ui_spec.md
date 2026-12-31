@@ -1,7 +1,9 @@
 # Ned Word — UI Specification
 
-A build-ready description of every screen, component and token in the app,
-written to be reproducible in Figma without reading the Dart source.
+This document records the earlier design baseline. The current implementation adds Word studio, a fox logo, shared illustration sheets and a teal theme. Settings now provides sound, age selection and progress reset. Use `docs/PLAN.md` for current delivery status. Android device validation remains pending. See `docs/development-validation.md` for completed checks.
+
+An earlier screen and component specification, retained as a design reference.
+Use the current source for implementation and the delivery checklist for status.
 
 Generated from the source on 2026-09-26 against Flutter 3.47.5 (Material 3).
 Every value below was read out of the code or measured at runtime — the
@@ -568,7 +570,7 @@ Scrolling list, padding 20.
    blurb, secondary = level icon tinted its level colour
 6. Divider
 7. **"Language"** — section label
-8. Two radio rows: "English" (`en`), "فارسی" (`fa`)
+8. Two radio rows: "English" (`en`), "Persian" (`fa`)
 9. Divider
 10. **Reset progress** — row, leading `restart_alt`, sub-label "Clears your
     level and best score". Opens a confirm dialog: title "Reset progress?",
