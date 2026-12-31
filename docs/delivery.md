@@ -19,8 +19,8 @@ Android runtime tests were blocked by an unstable software emulator without KVM.
 Exact delivery checksums follow. The same values are recorded in `SHA256SUMS.txt` and `apk-verification.json` beside the files.
 
 - `ned-word-1.0.0-armeabi-v7a.apk`
-  `16017f6f3634678486da09f77f522851beff39c6b129ce041b96103df80edb3a`
+  `db2ff3076f8088ba28041fd6c0faaaf13e8baa7ac984165421317911d3351b0e`
 - `ned-word-1.0.0-arm64-v8a.apk`
-  `3d740e20eb4412ed8113567c478fcb7e16fb528ef36b2cd01af6f5c1f378fa89`
+  `ab7998b010c248d3bbb865120b6762d647c3c9d45ec5d623d78f4e9f78fc9cff`
 - `ned-word-1.0.0-x86_64.apk`
-  `481df39841fbe6f25cee2e9f1fd0a14aa08c98525d6ca760412bb4520cd64bc7`
+  `90c93d7f1f03879d34c31aa4026add42bcb9aea1ae710ff9b264420980bb4f34`
