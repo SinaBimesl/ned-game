@@ -12,6 +12,10 @@ class CategoryStyle {
 
   static String label(WordCategory category) {
     switch (category) {
+      case WordCategory.food:
+        return 'Food';
+      case WordCategory.travel:
+        return 'Travel';
       case WordCategory.animals:
         return 'Animals';
       case WordCategory.numbers:
@@ -27,14 +31,18 @@ class CategoryStyle {
 
   static IconData icon(WordCategory category) {
     switch (category) {
+      case WordCategory.food:
+        return Icons.restaurant_rounded;
+      case WordCategory.travel:
+        return Icons.flight_takeoff_rounded;
       case WordCategory.animals:
-        return Icons.pets_rounded;
+        return Icons.cruelty_free_rounded;
       case WordCategory.numbers:
-        return Icons.looks_one_rounded;
+        return Icons.pin_rounded;
       case WordCategory.colors:
         return Icons.palette_rounded;
       case WordCategory.objects:
-        return Icons.chair_rounded;
+        return Icons.interests_rounded;
       case WordCategory.verbs:
         return Icons.directions_run_rounded;
     }
@@ -72,11 +80,11 @@ class LevelStyle {
   static IconData icon(DifficultyLevel level) {
     switch (level) {
       case DifficultyLevel.kids:
-        return Icons.child_care_rounded;
+        return Icons.emoji_nature_rounded;
       case DifficultyLevel.teens:
-        return Icons.sports_esports_rounded;
+        return Icons.bolt_rounded;
       case DifficultyLevel.adults:
-        return Icons.school_rounded;
+        return Icons.workspace_premium_rounded;
     }
   }
 

@@ -34,18 +34,13 @@ class ProgressController extends Notifier<Progress> {
   }) async {
     final prefs = ref.read(sharedPreferencesProvider);
     final isNewBest = score > state.highScore;
-    var next = state;
-
-    if (isNewBest) {
-      next = next.copyWith(highScore: score);
-      await prefs.setInt(AppConstants.keyHighScore, score);
-    }
-    if (levelCompleted) {
-      next = next.copyWith(level: state.level + 1);
-      await prefs.setInt(AppConstants.keyLevel, next.level);
-    }
-
+    final next = Progress(
+      level: state.level + (levelCompleted ? 1 : 0),
+      highScore: isNewBest ? score : state.highScore,
+    );
     state = next;
+    await prefs.setInt(AppConstants.keyHighScore, next.highScore);
+    await prefs.setInt(AppConstants.keyLevel, next.level);
     return isNewBest;
   }
 

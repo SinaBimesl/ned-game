@@ -1,12 +1,12 @@
 # Delivery artifacts
 
-Version 1.0.0. The APKs are optimized Release builds with the existing debug signing configuration and example application ID. They are intended for installation and testing. Store publication requires owner-controlled identity and signing.
+Version 1.1.0. The APKs are optimized Release builds with the existing debug signing configuration and example application ID. They are intended for installation and testing. Store publication requires owner-controlled identity and signing.
 
 | File | Architecture | Bytes | MiB |
 | --- | --- | --- | --- |
-| `ned-word-1.0.0-armeabi-v7a.apk` | armeabi-v7a | 23,828,078 | 22.72 |
-| `ned-word-1.0.0-arm64-v8a.apk` | arm64-v8a | 26,126,130 | 24.92 |
-| `ned-word-1.0.0-x86_64.apk` | x86_64 | 27,427,414 | 26.16 |
+| `ned-word-1.1.0-armeabi-v7a.apk` | armeabi-v7a | 28,531,566 | 27.21 |
+| `ned-word-1.1.0-arm64-v8a.apk` | arm64-v8a | 30,846,002 | 29.42 |
+| `ned-word-1.1.0-x86_64.apk` | x86_64 | 32,147,286 | 30.66 |
 
 Artifacts are saved in `/workspace/deliverables`. ARM64 suits most modern Android phones. ARMv7 is provided for compatible older 32-bit phones. x86_64 is provided for supported emulators and devices.
 
@@ -18,9 +18,9 @@ Android runtime tests were blocked by an unstable software emulator without KVM.
 
 Exact delivery checksums follow. The same values are recorded in `SHA256SUMS.txt` and `apk-verification.json` beside the files.
 
-- `ned-word-1.0.0-armeabi-v7a.apk`
-  `db2ff3076f8088ba28041fd6c0faaaf13e8baa7ac984165421317911d3351b0e`
-- `ned-word-1.0.0-arm64-v8a.apk`
-  `ab7998b010c248d3bbb865120b6762d647c3c9d45ec5d623d78f4e9f78fc9cff`
-- `ned-word-1.0.0-x86_64.apk`
-  `90c93d7f1f03879d34c31aa4026add42bcb9aea1ae710ff9b264420980bb4f34`
+- `ned-word-1.1.0-armeabi-v7a.apk`
+  `e3e6da6e7e8744db2ddd8e4a49143c663acbe764968c9c68b6f09c1515859f59`
+- `ned-word-1.1.0-arm64-v8a.apk`
+  `0b5a74bb103381a6ad7bc1cf822ea1408f6ae265c338a22da8062a73e66c536a`
+- `ned-word-1.1.0-x86_64.apk`
+  `172a054a7e36964f1d64f4c410504d59ae426991ba9eb66a2c94a1e8fcc6a301`

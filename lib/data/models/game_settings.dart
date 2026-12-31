@@ -2,7 +2,7 @@ import 'vocabulary_word.dart';
 
 class GameSettings {
   const GameSettings({
-    this.musicEnabled = false,
+    this.musicEnabled = true,
     this.soundEnabled = true,
     this.languageCode = 'en',
     this.ageLevel,

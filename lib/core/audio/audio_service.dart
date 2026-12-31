@@ -35,7 +35,7 @@ class AudioService {
   static const String themeAsset = 'assets/audio/theme.mp3';
 
   /// How long any single platform call may take before it is written off.
-  static const Duration callTimeout = Duration(seconds: 2);
+  static const Duration callTimeout = Duration(seconds: 8);
 
   final Map<_Track, AudioPlayer> _players = <_Track, AudioPlayer>{};
 
@@ -67,7 +67,9 @@ class AudioService {
   Future<void> startMusic({String asset = themeAsset}) async {
     if (!musicEnabled) return;
     await _run(_Track.music, (player) async {
+      if (player.playing) return;
       await player.setAsset(asset).timeout(callTimeout);
+      await player.setVolume(0.10).timeout(callTimeout);
       await player.setLoopMode(LoopMode.all).timeout(callTimeout);
       player.play().ignore();
     });

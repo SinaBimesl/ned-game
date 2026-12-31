@@ -37,7 +37,7 @@ class ScrambleController extends Notifier<ScrambleState> {
       tray: _repo.trayFor(words.first, level: levelNumber),
       selected: const <int>[],
       lives: AppConstants.livesPerRound,
-      score: 0,
+      score: AppConstants.welcomePoints,
       level: levelNumber,
       category: category,
       status: GameStatus.playing,

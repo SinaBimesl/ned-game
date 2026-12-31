@@ -28,9 +28,8 @@ class WordRepository {
 
   /// [count] distinct words for [category] at [level], shuffled.
   ///
-  /// Tops up from the neighbouring levels when that bucket alone cannot fill
-  /// the round - the adult buckets for objects and verbs are deliberately
-  /// small, and a short round would be worse than a slightly mixed one.
+  /// Caps short rounds at the selected age pool instead of borrowing words
+  /// from another age group.
   List<VocabularyWord> wordsForRound(
     WordCategory category,
     DifficultyLevel level, {
@@ -38,20 +37,7 @@ class WordRepository {
   }) {
     final primary = List<VocabularyWord>.from(_lookup(category, level))
       ..shuffle(_random);
-    if (primary.length >= count) return primary.take(count).toList();
-
-    final chosen = List<VocabularyWord>.from(primary);
-    final seen = chosen.map((word) => word.word).toSet();
-    final filler = <VocabularyWord>[];
-    for (final other in DifficultyLevel.values) {
-      if (other == level) continue;
-      for (final word in _lookup(category, other)) {
-        if (seen.add(word.word)) filler.add(word);
-      }
-    }
-    filler.shuffle(_random);
-    chosen.addAll(filler.take(count - chosen.length));
-    return chosen;
+    return primary.take(count).toList();
   }
 
   /// Sets of words for a Word Order level, each set shuffled for display.

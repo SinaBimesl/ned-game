@@ -24,6 +24,13 @@ class SettingsScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(AppConstants.pagePadding),
         children: [
           SwitchListTile(
+            title: const Text('Background music'),
+            subtitle: const Text('A quiet original loop, mixed below speech'),
+            secondary: const Icon(Icons.music_note_rounded),
+            value: settings.musicEnabled,
+            onChanged: controller.setMusicEnabled,
+          ),
+          SwitchListTile(
             title: const Text(AppStrings.sound),
             subtitle: const Text('Effects and English pronunciation'),
             secondary: const Icon(Icons.volume_up_rounded),

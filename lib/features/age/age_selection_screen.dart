@@ -107,6 +107,18 @@ class _AgeCard extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: color,
+                  gradient: LinearGradient(
+                    colors: [color, Color.lerp(color, Colors.white, .28)!],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: color.withValues(alpha: .25),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Icon(

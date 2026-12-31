@@ -1,3 +1,5 @@
+import 'food_words.dart';
+import 'travel_words.dart';
 import '../models/vocabulary_word.dart';
 import 'animal_words.dart';
 import 'color_words.dart';
@@ -15,6 +17,8 @@ const Map<WordCategory, List<VocabularyWord>> kWordsByCategory =
       WordCategory.colors: kColorWords,
       WordCategory.objects: kObjectWords,
       WordCategory.verbs: kVerbWords,
+      WordCategory.food: kFoodWords,
+      WordCategory.travel: kTravelWords,
     };
 
 /// Flat, read-only view of the whole database. Each entry still knows its own

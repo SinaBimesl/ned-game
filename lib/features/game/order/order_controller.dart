@@ -37,7 +37,7 @@ class OrderController extends Notifier<OrderState> {
       roundIndex: 0,
       picked: const <int>[],
       lives: AppConstants.livesPerRound,
-      score: 0,
+      score: AppConstants.welcomePoints,
       level: levelNumber,
       category: category,
       status: GameStatus.playing,

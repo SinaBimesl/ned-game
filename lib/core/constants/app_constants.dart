@@ -7,6 +7,7 @@ class AppConstants {
   static const String tagline = 'Play. Spell. Learn.';
 
   // Gameplay
+  static const int welcomePoints = 20;
   static const int livesPerRound = 3;
   static const int wordsPerLevel = 5;
   static const int orderRoundsPerLevel = 4;
@@ -16,7 +17,7 @@ class AppConstants {
   static const int hintCost = 5;
   static const int trayExtraLetters = 4;
 
-  /// Level at which the difficulty pool is allowed to step up a bucket.
+  /// Interval between increases to the spelling tray's decoy count.
   static const int levelsPerStep = 3;
 
   // Persistence keys

@@ -23,7 +23,7 @@ class AppTheme {
       fontFamilyFallback: const ['NedArabic'],
       colorScheme: scheme,
       scaffoldBackgroundColor: isLight
-          ? const Color(0xFFFAF8F1)
+          ? const Color(0xFFFFF8EE)
           : scheme.surface,
       appBarTheme: AppBarTheme(
         centerTitle: true,

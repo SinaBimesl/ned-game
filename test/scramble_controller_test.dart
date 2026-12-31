@@ -49,7 +49,7 @@ void main() {
     expect(state.isEmpty, isFalse);
     expect(state.words, hasLength(AppConstants.wordsPerLevel));
     expect(state.lives, AppConstants.livesPerRound);
-    expect(state.score, 0);
+    expect(state.score, AppConstants.welcomePoints);
     expect(state.level, 1);
     expect(state.status, GameStatus.playing);
     expect(state.category, WordCategory.animals);
@@ -61,7 +61,10 @@ void main() {
 
     final state = container.read(scrambleControllerProvider);
     expect(state.status, GameStatus.stepSolved);
-    expect(state.score, AppConstants.pointsPerWord);
+    expect(
+      state.score,
+      AppConstants.welcomePoints + AppConstants.pointsPerWord,
+    );
     expect(state.lives, AppConstants.livesPerRound);
   });
 
@@ -86,7 +89,7 @@ void main() {
     expect(state.selected, isEmpty);
     expect(state.lastGuessWrong, isTrue);
     expect(state.status, GameStatus.playing);
-    expect(state.score, 0);
+    expect(state.score, AppConstants.welcomePoints);
   });
 
   test('undo and clear only affect the current guess', () async {
@@ -117,8 +120,8 @@ void main() {
     final container = await startedGame();
     final controller = container.read(scrambleControllerProvider.notifier);
 
-    // No points yet, so a hint is not affordable.
-    expect(container.read(scrambleControllerProvider).canUseHint, isFalse);
+    // Welcome points make the first hint affordable.
+    expect(container.read(scrambleControllerProvider).canUseHint, isTrue);
 
     solveCurrentWord(container);
     controller.nextWord();
@@ -126,7 +129,12 @@ void main() {
 
     controller.useHint();
     final state = container.read(scrambleControllerProvider);
-    expect(state.score, AppConstants.pointsPerWord - AppConstants.hintCost);
+    expect(
+      state.score,
+      AppConstants.welcomePoints +
+          AppConstants.pointsPerWord -
+          AppConstants.hintCost,
+    );
     expect(state.selected, hasLength(1));
     expect(state.guess, state.currentWord.letters.first);
   });
@@ -144,7 +152,8 @@ void main() {
     expect(state.status, GameStatus.levelComplete);
     expect(
       state.score,
-      AppConstants.wordsPerLevel * AppConstants.pointsPerWord,
+      AppConstants.welcomePoints +
+          AppConstants.wordsPerLevel * AppConstants.pointsPerWord,
     );
 
     final result = container.read(lastRoundResultProvider);
@@ -212,7 +221,7 @@ void main() {
     final state = container.read(scrambleControllerProvider);
 
     expect(state.level, 4);
-    expect(state.score, 0);
+    expect(state.score, AppConstants.welcomePoints);
     expect(state.lives, AppConstants.livesPerRound);
     expect(state.words, hasLength(AppConstants.wordsPerLevel));
   });

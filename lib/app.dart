@@ -10,6 +10,8 @@ import 'features/category/category_screen.dart';
 import 'features/game/order/order_screen.dart';
 import 'features/game/scramble/scramble_screen.dart';
 import 'features/home/home_screen.dart';
+import 'features/arcade/arcade_screen.dart';
+import 'shared/widgets/music_lifecycle.dart';
 import 'features/learn/learn_screen.dart';
 import 'features/level_complete/level_complete_screen.dart';
 import 'features/result/result_screen.dart';
@@ -22,6 +24,10 @@ final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: AppRoutes.splashPath,
     routes: <RouteBase>[
+      GoRoute(
+        path: '/arcade',
+        builder: (context, state) => const ArcadeScreen(),
+      ),
       GoRoute(
         path: '/learn',
         name: AppRoutes.learn,
@@ -86,6 +92,7 @@ class NedWordApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
+      builder: (context, child) => MusicLifecycle(child: child!),
       routerConfig: ref.watch(routerProvider),
     );
   }

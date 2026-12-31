@@ -47,7 +47,7 @@ void main() {
     expect(state.rounds, hasLength(AppConstants.orderRoundsPerLevel));
     expect(state.current, hasLength(AppConstants.wordsPerOrderRound));
     expect(state.lives, AppConstants.livesPerRound);
-    expect(state.score, 0);
+    expect(state.score, AppConstants.welcomePoints);
     expect(state.status, GameStatus.playing);
   });
 
@@ -65,7 +65,10 @@ void main() {
 
     final state = container.read(orderControllerProvider);
     expect(state.status, GameStatus.stepSolved);
-    expect(state.score, AppConstants.pointsPerOrderRound);
+    expect(
+      state.score,
+      AppConstants.welcomePoints + AppConstants.pointsPerOrderRound,
+    );
     expect(state.picked, hasLength(AppConstants.wordsPerOrderRound));
     expect(state.lives, AppConstants.livesPerRound);
   });
@@ -115,7 +118,7 @@ void main() {
     final container = await startedGame();
     final controller = container.read(orderControllerProvider.notifier);
 
-    expect(container.read(orderControllerProvider).canUseHint, isFalse);
+    expect(container.read(orderControllerProvider).canUseHint, isTrue);
 
     solveCurrentSet(container);
     controller.nextRound();
@@ -127,7 +130,9 @@ void main() {
     final state = container.read(orderControllerProvider);
     expect(
       state.score,
-      AppConstants.pointsPerOrderRound - AppConstants.hintCost,
+      AppConstants.welcomePoints +
+          AppConstants.pointsPerOrderRound -
+          AppConstants.hintCost,
     );
     expect(state.picked, <int>[expected]);
   });
@@ -157,7 +162,8 @@ void main() {
     expect(state.status, GameStatus.levelComplete);
     expect(
       state.score,
-      AppConstants.orderRoundsPerLevel * AppConstants.pointsPerOrderRound,
+      AppConstants.welcomePoints +
+          AppConstants.orderRoundsPerLevel * AppConstants.pointsPerOrderRound,
     );
 
     final result = container.read(lastRoundResultProvider);

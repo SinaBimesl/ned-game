@@ -5,7 +5,7 @@ enum DifficultyLevel { kids, teens, adults }
 
 /// Topic buckets the vocabulary database is split into. Each value has a
 /// matching data file in `lib/data/words/`.
-enum WordCategory { animals, numbers, colors, objects, verbs }
+enum WordCategory { animals, numbers, colors, objects, verbs, food, travel }
 
 /// A single entry in the English vocabulary database.
 ///

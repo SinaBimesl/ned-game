@@ -7,6 +7,9 @@ class WordArt extends StatelessWidget {
   const WordArt({super.key, required this.word, required this.size});
   final VocabularyWord word;
   final double size;
+  // The generated food sheet has uneven row heights. Crop its actual cells
+  // so adjacent illustrations and grid lines never enter the clue.
+  static const _foodRows = [0.0, 233.0, 455.0, 663.0, 859.0, 1055.0, 1254.0];
   static const sheets = <WordCategory, List<String>>{
     WordCategory.animals: [
       'cat',
@@ -82,6 +85,58 @@ class WordArt extends StatelessWidget {
       'whisper',
       'celebrate',
     ],
+    WordCategory.food: [
+      'apple',
+      'banana',
+      'bread',
+      'milk',
+      'egg',
+      'rice',
+      'cake',
+      'pear',
+      'carrot',
+      'tomato',
+      'potato',
+      'cheese',
+      'cookie',
+      'butter',
+      'cherry',
+      'grapes',
+      'avocado',
+      'broccoli',
+      'mushroom',
+      'pineapple',
+      'blueberry',
+      'cucumber',
+      'pomegranate',
+      'cauliflower',
+    ],
+    WordCategory.travel: [
+      'car',
+      'bus',
+      'boat',
+      'bike',
+      'taxi',
+      'train',
+      'plane',
+      'ship',
+      'airport',
+      'station',
+      'ticket',
+      'suitcase',
+      'helmet',
+      'bridge',
+      'tunnel',
+      'street',
+      'ambulance',
+      'helicopter',
+      'motorcycle',
+      'passport',
+      'escalator',
+      'roundabout',
+      'intersection',
+      'lighthouse',
+    ],
   };
   static const numbers = <String, String>{
     'one': '1',
@@ -138,20 +193,33 @@ class WordArt extends StatelessWidget {
     final entries = sheets[word.category];
     final index = entries?.indexOf(word.word) ?? -1;
     if (index >= 0) {
+      final food = word.category == WordCategory.food;
+      final row = index ~/ 4;
+      final sourceWidth = food ? 1254.0 : 4.0;
+      final sourceHeight = food ? 1254.0 : 6.0;
+      final inset = food ? 3.0 : 0.0;
+      final cellWidth = sourceWidth / 4 - 2 * inset;
+      final cellHeight = food
+          ? _foodRows[row + 1] - _foodRows[row] - 2 * inset
+          : 1.0;
+      final left = (index % 4) * sourceWidth / 4 + inset;
+      final top = food ? _foodRows[row] + inset : row.toDouble();
+      final width = size * sourceWidth / cellWidth;
+      final height = size * sourceHeight / cellHeight;
       return ClipRect(
         child: OverflowBox(
           alignment: Alignment(
-            -1 + 2 * (index % 4) / 3,
-            -1 + 2 * (index ~/ 4) / 5,
+            -1 + 2 * left / (sourceWidth - cellWidth),
+            -1 + 2 * top / (sourceHeight - cellHeight),
           ),
-          minWidth: size * 4,
-          maxWidth: size * 4,
-          minHeight: size * 6,
-          maxHeight: size * 6,
+          minWidth: width,
+          maxWidth: width,
+          minHeight: height,
+          maxHeight: height,
           child: Image.asset(
             'assets/images/atlases/${word.category.name}.png',
-            width: size * 4,
-            height: size * 6,
+            width: width,
+            height: height,
             fit: BoxFit.fill,
             cacheWidth: 768,
           ),

@@ -13,6 +13,8 @@ import '../../shared/widgets/word_image.dart';
 import '../learn/learning_controller.dart';
 import '../settings/settings_controller.dart';
 import 'progress_controller.dart';
+import '../../core/audio/audio_service.dart';
+import '../../shared/widgets/reveal_motion.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -79,7 +81,7 @@ class HomeScreen extends ConsumerWidget {
                 Container(
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF103E3B),
+                    color: const Color(0xFF4F299A),
                     borderRadius: BorderRadius.circular(28),
                   ),
                   child: Column(
@@ -88,7 +90,7 @@ class HomeScreen extends ConsumerWidget {
                       const Text(
                         'YOUR NEXT ADVENTURE',
                         style: TextStyle(
-                          color: Color(0xFF8FDEC3),
+                          color: Color(0xFFFFCF64),
                           fontSize: 11,
                           letterSpacing: 2,
                           fontWeight: FontWeight.w800,
@@ -107,14 +109,17 @@ class HomeScreen extends ConsumerWidget {
                       const SizedBox(height: 12),
                       const Text(
                         'Discover a picture, hear the word,\nand bring its letters together.',
-                        style: TextStyle(color: Color(0xFFD4E7DF), height: 1.6),
+                        style: TextStyle(color: Color(0xFFF9E5FF), height: 1.6),
                       ),
                       const SizedBox(height: 20),
                       AppButton(
                         label: AppStrings.play,
                         icon: Icons.play_arrow_rounded,
-                        color: const Color(0xFF2D947E),
-                        onPressed: () => context.pushNamed(AppRoutes.category),
+                        color: const Color(0xFFD95674),
+                        onPressed: () {
+                          ref.read(audioServiceProvider).startMusic();
+                          context.pushNamed(AppRoutes.category);
+                        },
                       ),
                     ],
                   ),
@@ -141,6 +146,32 @@ class HomeScreen extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: 24),
+                const SizedBox(height: 18),
+                RevealMotion(
+                  child: Card(
+                    color: const Color(0xFFFFD978),
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.all(18),
+                      leading: const Icon(
+                        Icons.rocket_launch_rounded,
+                        size: 40,
+                        color: Color(0xFF8B35B5),
+                      ),
+                      title: const Text(
+                        'Challenge arcade',
+                        style: TextStyle(
+                          fontSize: 21,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      subtitle: const Text(
+                        '3 new games · 20 welcome points · streak rewards',
+                      ),
+                      trailing: const Icon(Icons.arrow_forward_rounded),
+                      onTap: () => context.push('/arcade'),
+                    ),
+                  ),
+                ),
                 Row(
                   children: [
                     Expanded(

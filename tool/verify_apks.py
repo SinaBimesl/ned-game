@@ -17,6 +17,9 @@ required = [
     'assets/flutter_assets/assets/images/atlases/animals.png',
     'assets/flutter_assets/assets/images/atlases/objects.png',
     'assets/flutter_assets/assets/images/atlases/verbs.png',
+    'assets/flutter_assets/assets/images/atlases/food.png',
+    'assets/flutter_assets/assets/images/atlases/travel.png',
+    'assets/flutter_assets/assets/audio/theme.mp3',
     'assets/flutter_assets/assets/audio/tap.wav',
     'assets/flutter_assets/assets/audio/correct.wav',
     'assets/flutter_assets/assets/audio/wrong.wav',
@@ -30,6 +33,10 @@ for abi in ['armeabi-v7a', 'arm64-v8a', 'x86_64']:
     subprocess.run([str(tools / 'zipalign'), '-c', '-P', '16', '4', str(apk)], check=True)
     metadata = subprocess.check_output([str(tools / 'aapt2'), 'dump', 'badging', str(apk)], text=True)
     assert "name='com.example.ned_word'" in metadata
+    assert "versionName='1.1.0'" in metadata
+    # Flutter adds an ABI offset to the pubspec build number for split APKs.
+    version_code = {'armeabi-v7a': 1002, 'arm64-v8a': 2002, 'x86_64': 4002}[abi]
+    assert f"versionCode='{version_code}'" in metadata
     assert "minSdkVersion:'24'" in metadata
     assert "targetSdkVersion:'36'" in metadata
     assert "application-label:'Ned Word'" in metadata
@@ -38,22 +45,25 @@ for abi in ['armeabi-v7a', 'arm64-v8a', 'x86_64']:
         assert archive.testzip() is None
         names = archive.namelist()
         assert set(required).issubset(names)
+        for name in required:
+            source = root / name.removeprefix('assets/flutter_assets/')
+            assert archive.read(name) == source.read_bytes(), name
         assert archive.read('assets/flutter_assets/assets/fonts/OFL.txt') == (root / 'assets/fonts/OFL.txt').read_bytes()
         abis = {name.split('/')[1] for name in names if name.startswith('lib/') and name.endswith('.so')}
         assert abis == {abi}, abis
         assert f'lib/{abi}/libapp.so' in names
         assert f'lib/{abi}/libflutter.so' in names
-    target = output / f'ned-word-1.0.0-{abi}.apk'
+    target = output / f'ned-word-1.1.0-{abi}.apk'
     shutil.copyfile(apk, target)
     target.chmod(0o644)
     digest = hashlib.sha256(target.read_bytes()).hexdigest()
-    report.append({'file': target.name, 'architecture': abi, 'bytes': target.stat().st_size,
+    report.append({'file': target.name, 'architecture': abi, 'versionCode': version_code, 'bytes': target.stat().st_size,
                    'MiB': round(target.stat().st_size / 1048576, 2), 'sha256': digest})
 (output / 'apk-verification.json').write_text(json.dumps(report, indent=2) + '\n')
 (output / 'SHA256SUMS.txt').write_text(''.join(f"{row['sha256']}  {row['file']}\n" for row in report))
 lines = [
     '# Delivery artifacts', '',
-    'Version 1.0.0. The APKs are optimized Release builds with the existing debug signing configuration and example application ID. They are intended for installation and testing. Store publication requires owner-controlled identity and signing.', '',
+    'Version 1.1.0. The APKs are optimized Release builds with the existing debug signing configuration and example application ID. They are intended for installation and testing. Store publication requires owner-controlled identity and signing.', '',
     '| File | Architecture | Bytes | MiB |', '| --- | --- | --- | --- |',
 ]
 for row in report:

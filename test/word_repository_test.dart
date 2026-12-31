@@ -9,19 +9,36 @@ void main() {
   final repo = WordRepository(random: Random(42));
 
   group('WordRepository', () {
-    test('draws a full round of distinct words', () {
-      for (final category in WordCategory.values) {
-        for (final level in DifficultyLevel.values) {
-          final words = repo.wordsForRound(category, level);
-          expect(words, hasLength(AppConstants.wordsPerLevel));
-          expect(
-            words.map((word) => word.word).toSet(),
-            hasLength(words.length),
-            reason: 'duplicates for ${category.name}/${level.name}',
-          );
+    test(
+      'draws distinct words within the requested age and available pool',
+      () {
+        for (final category in WordCategory.values) {
+          for (final level in DifficultyLevel.values) {
+            final words = repo.wordsForRound(category, level);
+            expect(
+              words,
+              hasLength(
+                min(
+                  AppConstants.wordsPerLevel,
+                  repo.pool(category, level).length,
+                ),
+              ),
+            );
+            expect(
+              words.every(
+                (word) => word.level == level && word.category == category,
+              ),
+              isTrue,
+            );
+            expect(
+              words.map((word) => word.word).toSet(),
+              hasLength(words.length),
+              reason: 'duplicates for ${category.name}/${level.name}',
+            );
+          }
         }
-      }
-    });
+      },
+    );
 
     test('prefers the requested level when the bucket is big enough', () {
       final words = repo.wordsForRound(
@@ -31,8 +48,8 @@ void main() {
       expect(words.every((word) => word.level == DifficultyLevel.kids), isTrue);
     });
 
-    test('tops up from other levels when the bucket is too small', () {
-      // Only four adult verbs exist, so a five-word round has to borrow.
+    test('a small bucket stays in its selected age with a shorter round', () {
+      // Only four adult verbs exist, so this round has four questions.
       final pool = repo.pool(WordCategory.verbs, DifficultyLevel.adults);
       expect(pool.length, lessThan(AppConstants.wordsPerLevel));
 
@@ -40,7 +57,7 @@ void main() {
         WordCategory.verbs,
         DifficultyLevel.adults,
       );
-      expect(words, hasLength(AppConstants.wordsPerLevel));
+      expect(words, hasLength(pool.length));
       expect(words.map((word) => word.word).toSet(), hasLength(words.length));
       expect(
         words.where((word) => word.level == DifficultyLevel.adults).length,
